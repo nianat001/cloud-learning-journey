@@ -1,0 +1,29 @@
+# ============================================
+# .gitignore
+# Prevents junk and secrets from being committed
+# ============================================
+
+# 1. OS files (Junk created by Mac/Windows)
+.DS_Store
+Thumbs.db
+
+# 2. Editor files (Junk created by VS Code/Vim)
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# 3. SECRETS (NEVER commit these to GitHub!)
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+.env
+.aws/
+credentials
+
+# 4. Temporary & Log files
+*.tmp
+*.log
+*.bak
