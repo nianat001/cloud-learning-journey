@@ -25,3 +25,10 @@ The file was created with default permissions (`-rw-r--r--`), which means:
 ls -l deploy.sh
 # Output: -rw-r--r-- 1 user user 28 Nov 30 deploy.sh
 #                ^^^ No 'x' anywhere!
+
+##The Fix
+chmod +x deploy.sh
+## Lesson Learned
+Always check permissions with ls -l before running a script.
+New files are NEVER executable by default. You must explicitly
+add the execute bit with chmod +x.
