@@ -1,0 +1,149 @@
+Date: Week 1, Day 4
+Command that failed: ./setup.sh
+Error message: zsh: no such file or directory: ./setup.sh
+What Happened
+I opened nano setup.sh, pasted my code, but when I went to run it,
+Linux said the file didn't exist.
+Root Cause
+I accidentally typed nano (without a filename) a second time, which
+opened a blank editor. When I saved with Ctrl+O, I typed "nano" as
+the filename instead of "setup.sh". So my code was saved to a file
+called nano instead of setup.sh.
+How I Diagnosed It
+
+ls -l
+# Output showed:
+# -rw-r--r--  1 user  staff  32 30 Nov 06:32 nano      ← Suspicious!
+# (No setup.sh file existed)
+## The Fix
+rm nano                    # Delete the accidentally named file
+nano setup.sh              # Recreate with correct name
+## Lesson Learned
+When saving in nano, ALWAYS look at the bottom of the screen.
+It shows: File Name to Write: [filename]
+Verify the filename is correct BEFORE pressing Enter.
+After saving, run ls to confirm the file exists.
+
+## Mistake #3: Typo in chmod Command
+Date: Week 1, Day 4
+Command that failed: chmod +X setup.xh
+Error message: chmod: setup.xh: No such file or directory
+What Happened
+I made two typos in one command:
+Used capital X instead of lowercase x
+Typed setup.xh instead of setup.sh
+Root Cause
+Linux is case-sensitive and exact. There is no autocorrect.
+
+## The Fix
+chmod +x setup.sh    # Correct: lowercase x, correct extension .sh
+
+## Lesson Learned
+Linux commands are case-sensitive. Use the Tab key for
+
+## Mistake #4: Tried to cd into a File
+Date: Week 1, Day 5
+Command that failed: cd script.sh
+Error message: cd: not a directory: script.sh
+What Happened
+I tried to navigate into a file as if it were a folder.
+Root Cause
+cd only works on directories (folders), not files.
+
+## The Fix
+# To view a file:
+cat script.sh
+
+# To enter a directory:
+cd my_folder/
+## Lesson Learned
+cd is for folders only. In ls -l output: directories start
+with d, files start with -.
+
+## 📊 My Debugging Methodology
+When I encounter an error, I follow this checklist:
+Read the error message carefully (Linux tells you what's wrong)
+Check if the file exists: ls -l filename
+Check permissions: Does it have x for execute?
+Check the path: Am I in the right directory? (pwd)
+Check for typos: Is the filename spelled correctly?
+Use Tab autocomplete: Prevents typos
+Document the fix (in this file!)
+
+
+---
+
+## 📄 **File 9: `week-01-linux-foundations/cheat-sheet.md`**
+
+```markdown
+# ⚡ Week 1: Linux Command Cheat Sheet
+
+> Quick reference for daily use. Print this or keep it handy.
+
+## 📍 Navigation
+| Command | What It Does |
+|---------|-------------|
+| `pwd` | Where am I? |
+| `ls` | What's here? |
+| `ls -la` | Show ALL files with details |
+| `cd /path` | Go somewhere |
+| `cd ~` | Go home |
+| `cd ..` | Go up one folder |
+| `cd -` | Go to previous folder |
+
+## 📁 File Operations
+| Command | What It Does |
+|---------|-------------|
+| `mkdir name` | Create folder |
+| `touch file` | Create empty file |
+| `cp src dst` | Copy file |
+| `cp -r src dst` | Copy folder |
+| `mv old new` | Rename file |
+| `mv file /path/` | Move file |
+| `rm file` | Delete file (permanent!) |
+| `rm -r folder` | Delete folder + contents |
+
+## 📝 Viewing Files
+| Command | What It Does |
+|---------|-------------|
+| `cat file` | Print entire file |
+| `head file` | First 10 lines |
+| `tail file` | Last 10 lines |
+| `less file` | Scroll through file (q to quit) |
+| `nano file` | Edit file |
+
+## 🔐 Permissions
+| Command | What It Does |
+|---------|-------------|
+| `ls -l` | View permissions |
+| `chmod 755 file` | rwxr-xr-x |
+| `chmod 700 file` | rwx------ |
+| `chmod +x file` | Add execute |
+| `chmod 644 file` | rw-r--r-- |
+| `chown user:group file` | Change owner |
+
+## 🌐 Networking
+| Command | What It Does |
+|---------|-------------|
+| `curl ifconfig.me` | Get public IP |
+| `hostname` | Get computer name |
+| `whoami` | Current username |
+| `ping google.com` | Test connectivity |
+| `ssh user@ip` | Connect to remote server |
+
+## 🔑 SSH Keys
+| Command | What It Does |
+|---------|-------------|
+| `ssh-keygen -t rsa -b 2048` | Generate key pair |
+| `cat ~/.ssh/id_rsa.pub` | View public key |
+| `ssh-copy-id user@ip` | Copy key to server |
+
+## 💡 Pro Tips
+- Press `Tab` to autocomplete filenames (saves typos!)
+- Press `↑` arrow to repeat last command
+- `Ctrl + C` cancels a running command
+- `Ctrl + L` clears the screen (same as `clear`)
+- `history` shows all previous commands
+- `!!` runs the last command again
+- `sudo !!` runs the last command as admin
+autocomplete to avoid typos.
